@@ -19,7 +19,7 @@ export default function AuthShell({ withPhoto, toast, children }) {
             {Array.from({ length: 26 }, (_, i) => <circle key={i} cx={(i * 97) % 400} cy={(i * 151) % 600} r={(i % 3) * .5 + .6} fill="#E7BE86" opacity=".5" />)}</svg>}
           <div className={`absolute inset-x-0 flex flex-col items-center px-8 text-center ${withPhoto ? 'bottom-12' : 'top-1/2 -translate-y-1/2'}`}>
             <Link to="/"><Logo size={withPhoto ? 84 : 96} text={false} /></Link>
-            <span className="mt-4 text-[32px] font-medium tracking-[.22em] text-white" style={SERIF}>ELYVORA</span>
+            <span className="mt-4 text-[32px] font-medium tracking-[.22em] text-white" style={SERIF}>ELYVORAQ</span>
             <span className="mt-2 text-xs font-light leading-snug text-[#d5d9e2]">Crafting Extraordinary<br />Experiences</span>
           </div>
         </div>

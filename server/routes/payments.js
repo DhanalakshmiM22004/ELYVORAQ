@@ -74,7 +74,7 @@ r.post('/verify', protect, async (req, res) => {
 r.post('/qr', protect, async (req, res) => {
   const p = await Payment.findOne({ razorpayOrderId: req.body.orderId, user: req.user._id });
   if (!p || p.booking || p.status === 'failed') return res.status(404).json({ message: 'Payment not found or already completed' });
-  const url = `upi://pay?pa=${encodeURIComponent(process.env.UPI_VPA || 'elyvora@demo')}&pn=ELYVORA&am=${p.amount}&cu=INR&tn=${encodeURIComponent('ELYVORA ' + p.razorpayOrderId)}&tr=${p.razorpayOrderId}`;
+  const url = `upi://pay?pa=${encodeURIComponent(process.env.UPI_VPA || 'elyvora@demo')}&pn=ELYVORAQ&am=${p.amount}&cu=INR&tn=${encodeURIComponent('ELYVORAQ ' + p.razorpayOrderId)}&tr=${p.razorpayOrderId}`;
   res.json({ qr: await QRCode.toDataURL(url, { width: 280, margin: 1 }), url });
 });
 r.post('/failed', protect, async (req, res) => { await markFailed(await Payment.findOne({ razorpayOrderId: req.body.orderId, user: req.user._id }), req.body.reason || 'Cancelled at checkout'); res.json({ ok: true }); });

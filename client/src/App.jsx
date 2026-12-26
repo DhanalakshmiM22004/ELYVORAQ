@@ -1,5 +1,6 @@
 import { Route, Routes, useLocation, Navigate } from 'react-router-dom';
 import './components/theme.css';
+import WelcomePopup from './components/WelcomePopup';
 import Navbar from './components/Navbar';
 import ScrollEffects from './components/ScrollEffects';
 import ServerStatus from './components/ServerStatus';
@@ -32,6 +33,7 @@ export default function App() {
     <ScrollEffects />
     <ServerStatus />
     <Navbar />
+    <WelcomePopup />
     <main className={`min-h-[70vh] ${bare ? '' : 'pt-28'}`}>
       <Routes>
         <Route path="/" element={<Home />} /><Route path="/events" element={<Events />} /><Route path="/events/:id" element={<EventDetails />} />

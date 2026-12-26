@@ -33,10 +33,10 @@ function Counter({ n, s }) {
 function Reel({ slides }) {
   const [on, setOn] = useState(false), [i, setI] = useState(0);
   useEffect(() => { if (!on || VIDEO) return; const t = setInterval(() => setI(x => (x + 1) % slides.length), 3200); return () => clearInterval(t); }, [on, slides.length]);
-  if (on && VIDEO) return <div className="aspect-video overflow-hidden rounded-3xl bg-ink shadow-soft"><iframe title="ELYVORA film" className="h-full w-full" src={VIDEO + (VIDEO.includes('?') ? '&' : '?') + 'autoplay=1'} allow="autoplay; encrypted-media; fullscreen" allowFullScreen /></div>;
+  if (on && VIDEO) return <div className="aspect-video overflow-hidden rounded-3xl bg-ink shadow-soft"><iframe title="ELYVORAQ film" className="h-full w-full" src={VIDEO + (VIDEO.includes('?') ? '&' : '?') + 'autoplay=1'} allow="autoplay; encrypted-media; fullscreen" allowFullScreen /></div>;
   return (
     <div className="group relative aspect-video overflow-hidden rounded-3xl bg-ink shadow-soft ring-1 ring-gold/20">
-      <Photo srcs={COVER} alt="ELYVORA event hall" className="absolute inset-0 h-full w-full object-cover" />
+      <Photo srcs={COVER} alt="ELYVORAQ event hall" className="absolute inset-0 h-full w-full object-cover" />
       {on && slides.map((s, k) => <img key={s.src} src={s.src} alt={s.title} className={`absolute inset-0 h-full w-full object-cover transition-all duration-[1400ms] ${k === i ? 'scale-105 opacity-100' : 'scale-100 opacity-0'}`} />)}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-ink/25" />
       {on ? <>
@@ -48,7 +48,7 @@ function Reel({ slides }) {
   );
 }
 export default function About() {
-  const [slides, setSlides] = useState(COVER.map((src, i) => ({ src, title: ['ELYVORA moments', 'Unforgettable celebrations', 'Extraordinary experiences'][i] })));
+  const [slides, setSlides] = useState(COVER.map((src, i) => ({ src, title: ['ELYVORAQ moments', 'Unforgettable celebrations', 'Extraordinary experiences'][i] })));
   useEffect(() => { api.get('/events').then(r => { const s = r.data.filter(e => e.image).slice(0, 6).map(e => ({ src: e.image, title: e.title })); if (s.length > 1) setSlides(s); }).catch(() => {}); }, []);
   return (<>
     <PageHero eyebrow="About us" title="Crafting Extraordinary" accent="Experiences" text="More than just events — we create memories." images={BANNERS.about} />
@@ -57,8 +57,8 @@ export default function About() {
       <div className="mx-auto max-w-[1320px] px-6">
         <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
           <Reel slides={slides} />
-          <div><h2 className="text-3xl font-semibold text-navy dark:text-white md:text-4xl" style={SERIF}>Welcome to ELYVORA</h2><span className="mb-6 mt-3 block h-0.5 w-12 bg-gold" />
-            <p className="leading-relaxed text-slate-700 dark:text-white/75">At ELYVORA, we believe every event is a story worth celebrating. From grand concerts and cultural festivals to intimate workshops and dream weddings, we bring people together through unforgettable experiences.</p>
+          <div><h2 className="text-3xl font-semibold text-navy dark:text-white md:text-4xl" style={SERIF}>Welcome to ELYVORAQ</h2><span className="mb-6 mt-3 block h-0.5 w-12 bg-gold" />
+            <p className="leading-relaxed text-slate-700 dark:text-white/75">At ELYVORAQ, we believe every event is a story worth celebrating. From grand concerts and cultural festivals to intimate workshops and dream weddings, we bring people together through unforgettable experiences.</p>
             <p className="mt-5 leading-relaxed text-slate-700 dark:text-white/75">Our mission is to make event planning simple, enjoyable, and extraordinary for everyone.</p>
             <div className="mt-7 flex flex-wrap gap-3"><Link to="/events" className="btn !px-7">Explore Events</Link><Link to="/contact" className="inline-flex items-center rounded-full border border-bronze px-7 py-3 text-sm font-semibold text-bronze transition hover:bg-gold/10 dark:border-gold dark:text-gold">Contact Us</Link></div></div>
         </div>
@@ -72,7 +72,7 @@ export default function About() {
               <h3 className="mt-5 text-lg font-bold text-navy dark:text-white">{t}</h3><p className="mt-1 text-sm text-slate-600 dark:text-white/70">{d}</p></div>))}</div></div>
         {/* ===== call to action ===== */}
         <div className="mt-20 overflow-hidden rounded-3xl bg-[#0a0e17] px-8 py-12 text-center text-white md:px-14" style={{ backgroundImage: 'radial-gradient(circle at 50% 0%, rgba(212,163,115,.28), transparent 60%)' }}>
-          <h2 className="text-3xl font-semibold md:text-4xl" style={SERIF}>Ready to create your next unforgettable event?</h2><p className="mx-auto mt-3 max-w-xl text-white/75">Join thousands of organizers and attendees who trust ELYVORA.</p>
+          <h2 className="text-3xl font-semibold md:text-4xl" style={SERIF}>Ready to create your next unforgettable event?</h2><p className="mx-auto mt-3 max-w-xl text-white/75">Join thousands of organizers and attendees who trust ELYVORAQ.</p>
           <div className="mt-7 flex flex-wrap justify-center gap-4"><Link to="/register" className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#eebf8c] to-[#c9945a] px-9 py-3.5 text-sm font-bold text-ink transition hover:-translate-y-0.5 hover:brightness-110">Get Started →</Link><Link to="/events" className="inline-flex items-center rounded-full border border-gold/80 px-9 py-3.5 text-sm font-semibold transition hover:bg-gold/15">Browse Events</Link></div></div>
       </div>
     </section>

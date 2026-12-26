@@ -13,7 +13,7 @@ const r = Router();
 // Social IDs are re-read from .env on every request, so saving the file is enough (no server restart needed)
 const here = p => fileURLToPath(new URL(p, import.meta.url));
 // Looks in server/.env first, then client/.env and common Windows mistakes such as .env.txt
-const DEFAULT_ID = '1005742608297-n01osh4vf2l15o5q5ffrbjvb450svffm.apps.googleusercontent.com';   // ELYVORA web client
+const DEFAULT_ID = '1005742608297-n01osh4vf2l15o5q5ffrbjvb450svffm.apps.googleusercontent.com';   // ELYVORAQ web client
 const ENV_FILES = [path.resolve(process.cwd(), '.env'), here('../.env'), here('../.env.txt'), here('../../client/.env'), here('../../client/.env.txt'), here('../../.env')];
 export const googleId = () => {
   let found = false;
@@ -36,7 +36,7 @@ async function social({ email, name, avatar }) {
   email = email.toLowerCase(); let u = await User.findOne({ email });
   if (!u) {
     u = await User.create({ name: name || email.split('@')[0], email, avatar, password: await bcrypt.hash(crypto.randomBytes(24).toString('hex'), 10), role: 'user' });
-    await notify(u._id, 'registration', 'Welcome to ELYVORA', `Hi ${u.name}, your account is ready. Discover events, book tickets and plan your weekends.`, { link: '/events' });
+    await notify(u._id, 'registration', 'Welcome to ELYVORAQ', `Hi ${u.name}, your account is ready. Discover events, book tickets and plan your weekends.`, { link: '/events' });
   } else if (!u.avatar && avatar) { u.avatar = avatar; await u.save(); }
   return u;
 }
@@ -46,7 +46,7 @@ r.post('/register', async (req, res) => {
   if (!strong(password)) return res.status(400).json({ message: 'Password must be at least 8 characters and include a letter and a number.' });
   if (await User.findOne({ email: email.trim().toLowerCase() })) return res.status(400).json({ message: 'Email already registered' });
   const u = await User.create({ name: name.trim(), email: email.trim().toLowerCase(), password: await bcrypt.hash(password, 10), role: role === 'organizer' ? 'organizer' : 'user' });
-  await notify(u._id, 'registration', 'Welcome to ELYVORA', `Hi ${u.name}, your account is ready. Discover events, book tickets and plan your weekends.`, { link: '/events' });
+  await notify(u._id, 'registration', 'Welcome to ELYVORAQ', `Hi ${u.name}, your account is ready. Discover events, book tickets and plan your weekends.`, { link: '/events' });
   send(u, res);
 });
 r.post('/login', async (req, res) => {
@@ -71,7 +71,7 @@ r.post('/forgot', async (req, res) => {
     const raw = crypto.randomBytes(32).toString('hex'), link = `/reset-password?token=${raw}`;
     u.resetToken = crypto.createHash('sha256').update(raw).digest('hex'); u.resetExpires = Date.now() + 3600e3; await u.save();
     if (!process.env.SMTP_HOST) console.log('PASSWORD RESET LINK (SMTP not configured):', APP + link);
-    await mail(u.email, 'Reset your ELYVORA password', 'We received a request to reset your password. This link works for 1 hour. If you did not ask for this, you can safely ignore this email.', [], link, 'Reset password');
+    await mail(u.email, 'Reset your ELYVORAQ password', 'We received a request to reset your password. This link works for 1 hour. If you did not ask for this, you can safely ignore this email.', [], link, 'Reset password');
   }
   res.json({ message: 'If that email is registered, a reset link has been sent.' });   // same answer either way
 });

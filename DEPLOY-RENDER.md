@@ -1,4 +1,4 @@
-# Deploy ELYVORA on Render
+# Deploy ELYVORAQ on Render
 
 ## 1. MongoDB Atlas
 1. Create a free cluster at mongodb.com/atlas.
@@ -11,7 +11,7 @@
 Use `git mv` or delete the old root files (index.html, package.json, package-lock.json,
 vite.config.js, tailwind.config.js, postcss.config.js). They now live in client/.
 
-## 3. Render: New > Web Service > select the ELYVORA repo
+## 3. Render: New > Web Service > select the ELYVORAQ repo
 - Root Directory: (leave empty)
 - Language: Node
 - Build Command:

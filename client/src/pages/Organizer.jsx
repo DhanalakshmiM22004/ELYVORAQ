@@ -16,7 +16,7 @@ export default function Organizer() {
   if (user && !['organizer', 'admin'].includes(user.role)) return <div className="mx-auto max-w-xl px-5 py-24 text-center"><h1 className="text-2xl font-bold">Organizer access only</h1><p className={`mt-2 ${MUTED}`}>Create an organizer account to publish events.</p><Link to="/register" className="btn mt-6">Register as organizer</Link></div>;
   const set = k => e => setF({ ...f, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value });
   const say = (text, ok = true) => setMsg({ text, ok });
-  const create = async e => { e.preventDefault(); try { await api.post('/events', { ...f, price: +f.price, cancelHours: +f.cancelHours }); setF(blank); say('Event created ✓ — it is now live on ELYVORA.'); load(); } catch (x) { say(x.response?.data?.message || 'Could not create the event', false); } };
+  const create = async e => { e.preventDefault(); try { await api.post('/events', { ...f, price: +f.price, cancelHours: +f.cancelHours }); setF(blank); say('Event created ✓ — it is now live on ELYVORAQ.'); load(); } catch (x) { say(x.response?.data?.message || 'Could not create the event', false); } };
   const post = async id => { try { await api.post(`/events/${id}/updates`, { type: 'announcement', ...u[id] }); setU({ ...u, [id]: {} }); say('Update sent to all attendees ✓'); load(); } catch (x) { say(x.response?.data?.message || 'Error', false); } };
   const cancel = async ev => { if (confirm(`Cancel "${ev.title}"? All attendees are refunded in full and notified.`)) { await api.post(`/events/${ev._id}/cancel`); say('Event cancelled and refunds issued'); load(); } };
   const up = (id, k) => e => setU({ ...u, [id]: { ...u[id], [k]: e.target.value } });

@@ -113,6 +113,14 @@ export default function Home() {
     {/* ===== Popular Categories · Trending · Calendar — follow the light / dark theme ===== */}
     <div id="home-content" className="bg-cream pb-10 pt-16 text-navy dark:bg-navy dark:text-white">
       <div className="mx-auto max-w-[1500px] space-y-24 px-5 sm:px-8 lg:px-10">
+        <section className="rounded-[2rem] border border-gold/35 bg-ink p-7 text-white shadow-soft md:p-12" style={{ backgroundImage: 'radial-gradient(circle at 100% 0%, rgba(212,163,115,.24), transparent 55%)' }}>
+          <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[.18em] text-gold"><Ico k="spark" s={14} fill="currentColor" />New · AI Planner</p>
+          <h2 className="mt-3 text-3xl font-semibold md:text-4xl" style={SERIF}>Let AI plan your weekend</h2>
+          <p className="mt-3 max-w-2xl text-white/75">Tell the planner your budget, interests, city and dates. It suggests events that fit, with the total cost.</p>
+          <div className="mt-7 grid gap-4 md:grid-cols-3">{[['1. Tell us', 'Type something like "I have ₹1000 and want a fun weekend with friends".'], ['2. Get a plan', 'See up to four events chosen to fit your budget and interests.'], ['3. Book', 'Open any event in the plan and book your ticket.']].map(([t, d]) => (
+            <div key={t} className="rounded-2xl border border-white/15 bg-white/[.04] p-5"><b className="text-gold">{t}</b><p className="mt-2 text-sm text-white/75">{d}</p></div>))}</div>
+          <div className="mt-7"><Pill to="/planner">Open AI Planner</Pill></div>
+        </section>
         <section>
           <div className="flex flex-wrap items-end justify-between gap-4"><div><Label icon="bolt">Explore</Label><h2 className={`mt-3 ${H2}`} style={SERIF}>Popular Categories</h2><p className={`mt-2 text-sm ${SUB}`}>Find events that match your interests.</p></div>
             <Link to="/categories" className="flex items-center gap-2 text-sm font-semibold text-navy transition hover:text-bronze dark:text-white dark:hover:text-gold">View All <span className="text-bronze dark:text-gold">→</span></Link></div>
@@ -141,7 +149,7 @@ export default function Home() {
       </section>
       {/* ===== Why choose ===== */}
       <section className="relative pt-24">
-        <p className="text-xs font-semibold uppercase tracking-[.2em] text-bronze dark:text-gold">Why choose ELYVORA</p>
+        <p className="text-xs font-semibold uppercase tracking-[.2em] text-bronze dark:text-gold">Why choose ELYVORAQ</p>
         <h2 className="mt-3 text-3xl font-semibold text-navy dark:text-white md:text-4xl" style={SERIF}>Discover · Plan · Book · <span className="text-bronze dark:text-gold">Attend</span> · Remember</h2>
         <p className={`mt-2 ${SUB}`}>Your complete event companion for every moment.</p>
         <span className="pointer-events-none absolute right-6 top-24 hidden text-gold md:block"><Ico k="spark" s={26} fill="currentColor" /></span>

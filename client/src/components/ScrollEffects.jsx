@@ -10,7 +10,7 @@ export default function ScrollEffects() {
     if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0, rootMargin: '0px 0px -6% 0px' });
     const scan = () => document.querySelectorAll(SEL).forEach(el => {
-      if (el.dataset.rv || el.closest('.fixed, header')) return;
+      if (el.dataset.rv || el.closest('.fixed, header, [data-hero]')) return;
       el.dataset.rv = 1; el.dataset.fx = el.matches('aside') ? 'right' : el.matches('img, section') ? 'zoom' : el.matches('h1, h2, .label') ? 'fade' : 'up'; const i = el.parentElement ? [...el.parentElement.children].indexOf(el) : 0;
       el.style.setProperty('--d', Math.min(i, 6) * 90 + 'ms'); el.classList.add('reveal'); io.observe(el);
     });

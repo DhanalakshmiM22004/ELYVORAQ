@@ -19,12 +19,12 @@ export const signQR = id => `ELY|${id}|${sig(id)}`;
 export const parseQR = t => { t = String(t || '').trim(); if (/^ELY-\d+$/.test(t)) return t; const [p, id, s] = t.split('|'); return p === 'ELY' && s === sig(id) ? id : null; };
 // ---- email ----
 const APP = process.env.APP_URL || process.env.RENDER_EXTERNAL_URL || 'http://localhost:5173';
-const wrap = (t, b, link, label = 'View details') => `<div style="background:#F8F6F2;padding:28px 12px;font-family:Poppins,Arial,sans-serif"><div style="max-width:560px;margin:auto;background:#fff;border-radius:20px;overflow:hidden"><div style="background:#080D16;padding:26px 30px"><span style="color:#D4A373;font-weight:700;letter-spacing:8px;font-size:20px">ELYVORA</span><div style="color:#A7AFBC;font-size:9px;letter-spacing:3px;margin-top:6px">CRAFTING EXTRAORDINARY EXPERIENCES</div></div><div style="height:3px;background:linear-gradient(90deg,#D4A373,#E7BE86)"></div><div style="padding:30px;color:#0B1220"><h2 style="margin:0 0 12px;font-size:20px">${t}</h2><p style="margin:0 0 24px;line-height:1.7;color:#4b5563;font-size:14px">${b}</p>${link ? `<a href="${APP}${link}" style="display:inline-block;background:#D4A373;color:#080D16;text-decoration:none;padding:12px 26px;border-radius:999px;font-weight:600;font-size:14px">${label}</a>` : ''}</div><div style="background:#080D16;color:#A7AFBC;padding:18px 30px;font-size:11px;text-align:center">&copy; 2026 ELYVORA &middot; You received this because you have an ELYVORA account.</div></div></div>`;
+const wrap = (t, b, link, label = 'View details') => `<div style="background:#F8F6F2;padding:28px 12px;font-family:Poppins,Arial,sans-serif"><div style="max-width:560px;margin:auto;background:#fff;border-radius:20px;overflow:hidden"><div style="background:#080D16;padding:26px 30px"><span style="color:#D4A373;font-weight:700;letter-spacing:8px;font-size:20px">ELYVORAQ</span><div style="color:#A7AFBC;font-size:9px;letter-spacing:3px;margin-top:6px">CRAFTING EXTRAORDINARY EXPERIENCES</div></div><div style="height:3px;background:linear-gradient(90deg,#D4A373,#E7BE86)"></div><div style="padding:30px;color:#0B1220"><h2 style="margin:0 0 12px;font-size:20px">${t}</h2><p style="margin:0 0 24px;line-height:1.7;color:#4b5563;font-size:14px">${b}</p>${link ? `<a href="${APP}${link}" style="display:inline-block;background:#D4A373;color:#080D16;text-decoration:none;padding:12px 26px;border-radius:999px;font-weight:600;font-size:14px">${label}</a>` : ''}</div><div style="background:#080D16;color:#A7AFBC;padding:18px 30px;font-size:11px;text-align:center">&copy; 2026 ELYVORAQ &middot; You received this because you have an ELYVORAQ account.</div></div></div>`;
 const tx = process.env.SMTP_HOST ? nodemailer.createTransport({ host: process.env.SMTP_HOST, port: +process.env.SMTP_PORT || 587, secure: process.env.SMTP_PORT == 465, auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS } }) : null;
 export const emailStatus = async () => { if (!tx) return 'no Gmail app password has been set up.'; try { await tx.verify(); return true; } catch (x) { return x.message; } };
 export async function mail(to, subject, body, attachments = [], link = '', label = 'View details', replyTo) {   // true = really sent
   if (!tx) return console.log(`[EMAIL (SMTP not configured) -> ${to}] ${subject}`), false;
-  try { await tx.sendMail({ from: process.env.MAIL_FROM || 'ELYVORA <no-reply@elyvora.com>', to, replyTo, subject, html: wrap(subject, body, link, label), attachments }); return true; } catch (x) { console.log('Email failed:', x.message); return false; }
+  try { await tx.sendMail({ from: process.env.MAIL_FROM || 'ELYVORAQ <no-reply@elyvora.com>', to, replyTo, subject, html: wrap(subject, body, link, label), attachments }); return true; } catch (x) { console.log('Email failed:', x.message); return false; }
 }
 // ---- in-app notification + email ----
 export async function notify(uid, type, title, message, { link = '', key, email = true, attachments } = {}) {
@@ -42,7 +42,7 @@ export const ticketPDF = (b, e) => new Promise(async (res, rej) => {
     const d = new PDFDocument({ size: [420, 640], margin: 30 }), bufs = [];
     d.on('data', c => bufs.push(c)); d.on('end', () => res(Buffer.concat(bufs)));
     d.rect(0, 0, 420, 640).fill('#080D16');
-    d.fillColor('#D4A373').fontSize(24).text('ELYVORA', 30, 34, { characterSpacing: 6 });
+    d.fillColor('#D4A373').fontSize(24).text('ELYVORAQ', 30, 34, { characterSpacing: 6 });
     d.fillColor('#A7AFBC').fontSize(8).text('CRAFTING EXTRAORDINARY EXPERIENCES', 30, 66, { characterSpacing: 2 });
     d.fillColor('#fff').fontSize(20).text(e.title, 30, 110, { width: 360 });
     d.fillColor('#E7BE86').fontSize(11).text(`${new Date(e.date).toDateString()}  |  ${e.time}`, 30, 170).text(`${e.venue}, ${e.city}`, 30, 188);
@@ -59,7 +59,7 @@ const f = d => d.toISOString().replace(/[-:]|\.\d{3}/g, '');
 export const icsFor = (b, e) => {
   const s = startAt(e), en = new Date(+s + 3 * 36e5);
   const alarm = t => `BEGIN:VALARM\r\nTRIGGER:${t}\r\nACTION:DISPLAY\r\nDESCRIPTION:${e.title} reminder\r\nEND:VALARM`;
-  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//ELYVORA//EN', 'BEGIN:VEVENT', `UID:${b.bookingId}@elyvora`, `DTSTAMP:${f(new Date())}`, `DTSTART:${f(s)}`, `DTEND:${f(en)}`,
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//ELYVORAQ//EN', 'BEGIN:VEVENT', `UID:${b.bookingId}@elyvora`, `DTSTAMP:${f(new Date())}`, `DTSTART:${f(s)}`, `DTEND:${f(en)}`,
     `SUMMARY:${e.title}`, `LOCATION:${e.venue}, ${e.city}`, `DESCRIPTION:Booking ${b.bookingId} (${itemsText(b)})`,
     alarm('-P7D'), alarm('-P1D'), alarm('-PT2H'), alarm('-PT30M'), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
 };

@@ -11,7 +11,7 @@ export default function Ticket({ b, e }) {
   return (
     <div className={`bg-[#fbf3e6] px-7 py-6 text-left text-navy sm:px-9 ${off ? 'opacity-60' : ''}`} style={{ WebkitMask: cut, mask: cut }}>
       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-black/10 pb-4">
-        <span className="flex items-center gap-3"><span className="brightness-[.6] saturate-150"><Logo size={40} text={false} /></span><span><b className="block text-xl tracking-[.18em]" style={SERIF}>ELYVORA</b><span className="text-[11px] text-bronze">Crafting Extraordinary Experiences</span></span></span>
+        <span className="flex items-center gap-3"><span className="brightness-[.6] saturate-150"><Logo size={40} text={false} /></span><span><b className="block text-xl tracking-[.18em]" style={SERIF}>ELYVORAQ</b><span className="text-[11px] text-bronze">Crafting Extraordinary Experiences</span></span></span>
         <span className="text-right"><b className="block text-lg" style={SERIF}>E-TICKET</b><span className="text-xs font-semibold">Booking ID: {b.bookingId}</span></span>
       </div>
       <div className="flex flex-col gap-5 py-5 sm:flex-row">

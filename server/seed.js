@@ -8,7 +8,7 @@ import { EVENTS as PHOTO, CATEGORIES as CATPHOTO } from './imageLinks.js';
 const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const day = n => { const d = new Date(); d.setUTCHours(0, 0, 0, 0); d.setUTCDate(d.getUTCDate() + n); return d; };
 const E = (title, category, city, venue, inDays, time, price, views, theme = 'default', mode = 'offline') => ({
-  title, category, city, venue, date: day(inDays), time, price, views, theme, mode, cancelHours: 48, organizer: 'ELYVORA Events',
+  title, category, city, venue, date: day(inDays), time, price, views, theme, mode, cancelHours: 48, organizer: 'ELYVORAQ Events',
   image: PHOTO[title]?.[0] || `/images/events/${slug(title)}.svg`,
   description: `${title} brings together the best of ${category.toLowerCase()} for an unforgettable experience${mode === 'online' ? ' — join live from anywhere' : ` at ${venue}, ${city}`}. Expect world-class production, curated moments and seamless entry with your QR ticket.` });
 await mongoose.connect(process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/elyvora');
@@ -16,7 +16,7 @@ await Promise.all([User.deleteMany(), Event.deleteMany(), Category.deleteMany(),
 // Public sites must not use the known demo password: set SEED_PASSWORD on the host
 const plain = process.env.SEED_PASSWORD || (process.env.NODE_ENV === 'production' ? Math.random().toString(36).slice(2) + Date.now().toString(36) : 'elyvora123');
 const pw = await bcrypt.hash(plain, 10);
-const [admin, organizer, demo] = await User.create([{ name: 'Admin', email: 'admin@elyvora.com', password: pw, role: 'admin' }, { name: 'ELYVORA Events', email: 'organizer@elyvora.com', password: pw, role: 'organizer' }, { name: 'Demo User', email: 'user@elyvora.com', password: pw }]);
+const [admin, organizer, demo] = await User.create([{ name: 'Admin', email: 'admin@elyvora.com', password: pw, role: 'admin' }, { name: 'ELYVORAQ Events', email: 'organizer@elyvora.com', password: pw, role: 'organizer' }, { name: 'Demo User', email: 'user@elyvora.com', password: pw }]);
 await Category.insertMany(Object.entries(CATPHOTO).map(([name, links]) => ({ name, slug: name.toLowerCase(), image: links[0] })));
 const events = await Event.insertMany([
   E('Summer Music Festival', 'Music', 'Chennai', 'YMCA Grounds', 14, '7:00 PM', 999, 1250, 'neon'),

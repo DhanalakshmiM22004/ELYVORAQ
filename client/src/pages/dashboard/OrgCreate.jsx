@@ -9,7 +9,7 @@ export default function OrgCreate() {
   const [cats, setCats] = useState([]), [f, setF] = useState(blank), [msg, setMsg] = useState(null), [busy, setBusy] = useState(false);
   useEffect(() => { api.get('/events/categories').then(r => setCats(r.data)); }, []);
   const set = k => e => setF({ ...f, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value });
-  const create = async e => { e.preventDefault(); setBusy(true); try { await api.post('/events', { ...f, price: +f.price, cancelHours: +f.cancelHours }); setF(blank); setMsg({ ok: true, text: 'Event published ✓ It is now live on ELYVORA.' }); } catch (x) { setMsg({ text: x.response?.data?.message || 'Could not create the event' }); } finally { setBusy(false); } };
+  const create = async e => { e.preventDefault(); setBusy(true); try { await api.post('/events', { ...f, price: +f.price, cancelHours: +f.cancelHours }); setF(blank); setMsg({ ok: true, text: 'Event published ✓ It is now live on ELYVORAQ.' }); } catch (x) { setMsg({ text: x.response?.data?.message || 'Could not create the event' }); } finally { setBusy(false); } };
   return (<>
     <PageTitle title="Create Event" sub="Publish a new event in a few minutes." />
     {msg && <p className={`mb-6 rounded-2xl p-4 text-sm font-medium ${msg.ok ? 'bg-gold/15' : 'bg-red-500/15 text-red-500'}`}>{msg.text} {msg.ok && <Link to="/dashboard/events" className="ml-2 font-bold text-bronze underline dark:text-gold">View My Events →</Link>}</p>}

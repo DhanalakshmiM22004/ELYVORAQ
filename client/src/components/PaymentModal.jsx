@@ -48,7 +48,7 @@ export default function PaymentModal({ event, items, attendee, setAttendee, gues
       if (o.free) return done(o.booking);
       if (o.demo) { setOrder(o); setStep('gateway'); return; }
       await loadRzp();
-      const rz = new window.Razorpay({ key: o.keyId, amount: o.amount * 100, currency: 'INR', order_id: o.orderId, name: 'ELYVORA', description: `${event.title} · ${quantity} ticket${quantity > 1 ? 's' : ''}`,
+      const rz = new window.Razorpay({ key: o.keyId, amount: o.amount * 100, currency: 'INR', order_id: o.orderId, name: 'ELYVORAQ', description: `${event.title} · ${quantity} ticket${quantity > 1 ? 's' : ''}`,
         prefill: { name: body.attendee, email: body.email, contact: body.phone, method: m }, theme: { color: '#D4A373' },
         handler: r => finishLive({ orderId: r.razorpay_order_id, paymentId: r.razorpay_payment_id, signature: r.razorpay_signature }),
         modal: { ondismiss: () => { setBusy(false); api.post('/payments/failed', { orderId: o.orderId, reason: 'Checkout closed' }).catch(() => {}); } } });

@@ -8,5 +8,5 @@ export default function ServerStatus() {
     ping(); const t = setInterval(ping, 15000); return () => clearInterval(t);
   }, []);
   if (!s) return null;
-  return <div className="bg-red-600 px-4 py-2 text-center text-sm text-white">{s === 'down' ? `Cannot reach the ELYVORA server (${api.defaults.baseURL}). Start it with "cd server && npm run dev" and read the terminal for the error.` : 'The server is running but the database has no events. Run "cd server && npm run seed".'}</div>;
+  return <div className="bg-red-600 px-4 py-2 text-center text-sm text-white">{s === 'down' ? `Cannot reach the ELYVORAQ server (${api.defaults.baseURL}). Start it with "cd server && npm run dev" and read the terminal for the error.` : 'The server is running but the database has no events. Run "cd server && npm run seed".'}</div>;
 }

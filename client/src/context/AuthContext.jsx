@@ -3,11 +3,11 @@ import api from '../api';
 const Ctx = createContext();
 export const useAuth = () => useContext(Ctx);
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(null);
+  const [user, setUser] = useState(null), [welcome, setWelcome] = useState('');
   useEffect(() => { localStorage.getItem('ely_token') && api.get('/auth/me').then(r => setUser(r.data)).catch(() => localStorage.removeItem('ely_token')); }, []);
   // mode: 'login' | 'register' | 'google' | 'facebook' | 'reset'
-  const authenticate = async (mode, body) => { const { data } = await api.post(`/auth/${mode}`, body); localStorage.setItem('ely_token', data.token); setUser(data.user); };
+  const authenticate = async (mode, body) => { const { data } = await api.post(`/auth/${mode}`, body); localStorage.setItem('ely_token', data.token); setUser(data.user); if (mode !== 'reset') setWelcome(data.user.name); };
   const logout = () => { localStorage.removeItem('ely_token'); setUser(null); };
   const toggleSave = async id => { const { data } = await api.post(`/auth/save/${id}`); setUser(u => ({ ...u, saved: data })); };
-  return <Ctx.Provider value={{ user, authenticate, logout, toggleSave }}>{children}</Ctx.Provider>;
+  return <Ctx.Provider value={{ user, authenticate, logout, toggleSave, welcome, closeWelcome: () => setWelcome('') }}>{children}</Ctx.Provider>;
 }

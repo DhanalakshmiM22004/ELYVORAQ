@@ -103,6 +103,9 @@ catch (x) {
 console.log('MongoDB connected:', mask(dbUri));
 process.env.MONGO_URI = dbUri;                        // the seed script (auto-run below) uses the same address
 if (!(await Event.countDocuments()) || !(await User.countDocuments())) { console.log('Empty database - seeding...'); await promisify(execFile)(process.execPath, ['seed.js']).then(r => process.stdout.write(r.stdout)); }
+// the site was renamed: update names already stored in the database
+await Event.updateMany({ organizer: 'ELYVORA Events' }, { organizer: 'ELYVORAQ Events' });
+await User.updateMany({ name: 'ELYVORA Events' }, { name: 'ELYVORAQ Events' });
 await refreshDemoDates();
 await checkEmail();
 { const g = googleId();
@@ -110,4 +113,4 @@ await checkEmail();
     : !g.id.endsWith('.apps.googleusercontent.com') ? `Google sign-in: the ID in ${g.file} looks wrong (it must end with .apps.googleusercontent.com)`
     : `Google sign-in: ID loaded from ${g.file}`); }
 startJobs();
-app.listen(process.env.PORT || 5000, '0.0.0.0', () => { console.log('ELYVORA API running on', process.env.PORT || 5000); if (!fs.existsSync('.env')) console.log('WARNING: no .env file found in', process.cwd(), '- create it there (on Windows the name must be exactly ".env", not ".env.txt")'); });
+app.listen(process.env.PORT || 5000, '0.0.0.0', () => { console.log('ELYVORAQ API running on', process.env.PORT || 5000); if (!fs.existsSync('.env')) console.log('WARNING: no .env file found in', process.cwd(), '- create it there (on Windows the name must be exactly ".env", not ".env.txt")'); });

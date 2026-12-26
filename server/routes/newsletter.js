@@ -10,7 +10,7 @@ r.post('/', async (req, res) => {
   let sent = false;
   if (isNew) {
     await Subscriber.create({ email });
-    sent = await mail(email, 'Welcome to the ELYVORA newsletter', 'Thanks for subscribing! You will be the first to hear about new events, offers and exclusive updates.', [], '/events', 'Explore events');
+    sent = await mail(email, 'Welcome to the ELYVORAQ newsletter', 'Thanks for subscribing! You will be the first to hear about new events, offers and exclusive updates.', [], '/events', 'Explore events');
     await mail(inbox(), 'New newsletter subscriber', `${email.replace(/[<>&"]/g, '')} subscribed to the newsletter.`);
   }
   res.json({ message: !isNew ? "You're already subscribed — thank you!" : sent ? "You're subscribed! Check your inbox." : "You're subscribed!" });

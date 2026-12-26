@@ -78,7 +78,7 @@ export default function DemoGateway({ method, amount, onApprove, onDecline, onBa
     <div className="space-y-4 text-center"><p className="font-semibold">{wallet}</p><p className="text-sm text-slate-600 dark:text-mute">Pay <b>{inr(amount)}</b> from your {wallet} balance.</p><button className="btn w-full" onClick={() => onApprove(detail)}>Confirm payment</button><button className="w-full text-sm text-red-500 underline" onClick={() => onDecline('Wallet payment cancelled.')}>Cancel</button></div>
   );
   return (
-    <div><div className="mb-4 flex items-center justify-between rounded-2xl bg-ink px-4 py-3 text-white"><div><b className="text-gold">ELYVORA Pay</b> <span className="text-xs text-mute">· {title} · test mode</span></div><b>{inr(amount)}</b></div>
+    <div><div className="mb-4 flex items-center justify-between rounded-2xl bg-ink px-4 py-3 text-white"><div><b className="text-gold">ELYVORAQ Pay</b> <span className="text-xs text-mute">· {title} · test mode</span></div><b>{inr(amount)}</b></div>
       {body}{err && <p className="mt-3 text-sm text-red-500">{err}</p>}
       <button onClick={() => step === 'auth' ? (setStep('form'), setErr('')) : onBack()} className="mt-4 w-full text-xs text-slate-500 underline">← {step === 'auth' ? 'Back' : 'Choose another method'}</button></div>
   );

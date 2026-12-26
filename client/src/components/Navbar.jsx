@@ -10,6 +10,7 @@ const D = {
   search: 'M21 21l-4.3-4.3M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16z',
   heart: 'M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z',
   cal: 'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM8 14h2M12 14h2M16 14h.01M8 18h2M12 18h2',
+  home: 'M3 10.5 12 3l9 7.5M5 9.5V21h5v-6h4v6h5V9.5',
   moon: 'M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z',
   sun: 'M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4',
   mic: 'M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3zM19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8', chev: 'M6 9l6 6 6-6' };
@@ -40,12 +41,12 @@ export default function Navbar() {
   const avatar = user && (user.avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(user.name)}&background=D4A373&color=080D16&bold=true&size=96`);
   const staff = user && ['organizer', 'admin'].includes(user.role);
   const mi = 'block px-5 py-2.5 text-sm text-white transition hover:bg-white/10 hover:text-goldh';
-  const icon = 'relative flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full text-white transition hover:text-gold';
+  const icon = 'relative flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-full text-white transition hover:text-gold';
   return (
     <header className="sticky top-0 z-50 h-0">{/* zero-height so the hero can sit underneath the floating bar */}
       <div className="mx-auto w-[calc(100%-1.5rem)] max-w-[1600px] pt-3 sm:w-[calc(100%-3rem)]">
         <div className="relative flex h-[78px] items-center justify-between gap-2 rounded-[30px] border border-white/15 bg-[#080c14]/75 px-3 shadow-[0_12px_40px_rgba(0,0,0,.45)] backdrop-blur-xl sm:px-6 xl:gap-5 xl:px-9">
-          <Link to="/" className="shrink-0 max-sm:[&>span]:gap-2 max-sm:[&_svg]:h-9 max-sm:[&_svg]:w-9 max-sm:[&>span>span>span:first-child]:text-[17px]"><Logo size={50} /></Link>
+          <Link to="/" className="shrink-0 max-[359px]:[&>span>span]:hidden max-sm:[&>span]:gap-2 max-sm:[&_svg]:h-9 max-sm:[&_svg]:w-9 max-sm:[&>span>span>span:first-child]:text-[15px]"><Logo size={50} /></Link>
           <nav className="hidden items-center gap-5 lg:flex xl:gap-7 2xl:gap-9">
             <NL to="/" end>Home</NL><NL to="/events">Events</NL><NL to="/categories">Categories</NL>
             <div className="relative" onMouseEnter={() => setSvc(true)} onMouseLeave={() => setSvc(false)} onClick={e => e.stopPropagation()}>
@@ -62,6 +63,7 @@ export default function Navbar() {
             <button type="button" onClick={voice} aria-label="Voice search" className={`flex h-9 w-9 items-center justify-center rounded-full text-white/85 transition hover:text-gold ${listen ? 'animate-pulse bg-gold !text-ink' : ''}`}><Ic d={D.mic} s={18} /></button>
           </form>
           <div className="flex items-center gap-0.5 sm:gap-1.5">
+            <NavLink to="/" end aria-label="Home" className={({ isActive }) => `${icon} lg:hidden ${isActive ? '!text-gold' : ''}`}><Ic d={D.home} /></NavLink>
             <Link to="/events" aria-label="Search" className={`${icon} hidden lg:flex xl:hidden`}><Ic d={D.search} s={21} /></Link>
             {user ? (<>
               <Link to="/saved" aria-label="Saved events" className={`${icon} hidden 2xl:flex`}><Ic d={D.heart} /></Link>
@@ -88,12 +90,12 @@ export default function Navbar() {
               </div>
             </>) : <Link to="/login" className="btn !px-5 !py-2.5 sm:!px-7 sm:!py-3">Login</Link>}
             <button onClick={() => setDark(!dark)} aria-label="Toggle theme" className="ml-1 hidden h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-white/[.04] text-white transition hover:border-gold hover:text-gold sm:flex"><Ic d={dark ? D.sun : D.moon} s={19} /></button>
-            <button onClick={() => setOpen(!open)} aria-label="Menu" className="ml-1.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/25 text-xl text-white sm:h-11 sm:w-11 lg:hidden">{open ? '×' : '☰'}</button>
+            <button onClick={() => setOpen(!open)} aria-label="Menu" className="ml-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/25 text-xl text-white sm:h-11 sm:w-11 lg:hidden">{open ? '×' : '☰'}</button>
           </div>
         </div>
         {open && <div data-mobile-menu className="thin-scroll mt-2 max-h-[calc(100dvh-7.5rem)] overflow-y-auto rounded-3xl border border-white/15 bg-[#080c14]/95 p-5 shadow-[0_20px_50px_rgba(0,0,0,.6)] backdrop-blur-xl lg:hidden" onClick={e => e.target.closest('a') && setOpen(false)}>
           <form onSubmit={search} className="mb-4 flex h-12 items-center gap-3 rounded-full border border-white/20 bg-white/[.04] pl-4 pr-1.5 text-white"><Ic d={D.search} s={20} /><input value={q} onChange={e => setQ(e.target.value)} placeholder="Search events..." className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-white/70" /><button type="button" onClick={voice} className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10"><Ic d={D.mic} s={17} /></button></form>
-          <div className="grid grid-cols-2 gap-x-4 gap-y-3 text-white">{[['/', 'Home'], ['/events', 'Events'], ['/categories', 'Categories'], ['/services', 'Services'], ['/about', 'About Us'], ['/contact', 'Contact'], ['/planner', 'AI Planner']].concat(user ? [['/saved', 'Saved Events'], ['/calendar', 'My Calendar'], ['/bookings', 'My Bookings']] : []).map(([to, l]) => <Link key={to} to={to} className="py-1 text-[15px] hover:text-gold">{l}</Link>)}</div>
+          <div className="grid grid-cols-2 gap-x-4 gap-y-3 text-white">{[['/events', 'Events'], ['/categories', 'Categories'], ['/services', 'Services'], ['/about', 'About Us'], ['/contact', 'Contact'], ['/planner', 'AI Planner']].concat(user ? [['/saved', 'Saved Events'], ['/calendar', 'My Calendar'], ['/bookings', 'My Bookings']] : []).map(([to, l]) => <Link key={to} to={to} className="py-1 text-[15px] hover:text-gold">{l}</Link>)}</div>
           <button type="button" onClick={() => setDark(!dark)} className="mt-4 flex w-full items-center justify-center gap-2 rounded-full border border-white/25 py-2.5 text-sm text-white sm:hidden"><Ic d={dark ? D.sun : D.moon} s={17} />{dark ? 'Light mode' : 'Dark mode'}</button>
           <p className="mb-2 mt-4 text-[10px] uppercase tracking-[.2em] text-gold">Our services</p><div className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-white/80">{SERVICES.map(s => <Link key={s.id} to={s.to} className="hover:text-gold">{s.short || s.name}</Link>)}</div></div>}
       </div>

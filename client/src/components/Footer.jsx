@@ -31,7 +31,7 @@ export default function Footer() {
         
       </div>
       <div className="mx-auto mt-12 flex max-w-[1500px] flex-wrap items-center justify-between gap-4 border-t border-white/10 px-5 py-6 text-sm text-white/75 sm:px-8 lg:px-10">
-        <p>© 2026 <b className="text-white">ELYVORA</b>. All rights reserved.</p>
+        <p>© 2026 <b className="text-white">ELYVORAQ</b>. All rights reserved.</p>
         <div className="flex items-center gap-4"><div className="flex items-center gap-3 text-xs text-gold"><Link to="/privacy" className="hover:underline">Privacy Policy</Link><span className="text-white/30">|</span><Link to="/terms" className="hover:underline">Terms of Service</Link><span className="text-white/30">|</span><Link to="/cookies" className="hover:underline">Cookies</Link></div>
           <button onClick={() => scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Back to top" className="flex h-10 w-10 items-center justify-center rounded-full border border-gold text-gold transition hover:bg-gold hover:text-ink"><Ic d={D.up} s={20} /></button></div>
       </div>
