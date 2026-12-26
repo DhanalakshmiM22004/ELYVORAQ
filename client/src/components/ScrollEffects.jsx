@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom';
 import './scroll.css';
 // Blocks that fade and slide in as they scroll into view, on every page (including content that loads later)
 const SEL = 'main h1, main h2, main h3, main p, main form, main table, main article, main aside, main .card, main .grid > *, main .space-y-3 > *, main .space-y-4 > *, main .space-y-5 > *, main .space-y-8 > *, main section > div > div:not(.grid):not([class*="space-y"]), footer .grid > *';
-const SKIP = '.fixed, header, [data-hero], [data-skeleton], [data-rv]';   // data-rv: the parent already animates
+const SKIP = '.fixed, header, [data-skeleton], [data-rv]';   // data-rv: the parent already animates
 export default function ScrollEffects() {
   const { pathname, hash } = useLocation(), [p, setP] = useState(0), [top, setTop] = useState(false);
   useEffect(() => { if (!hash) window.scrollTo({ top: 0, behavior: 'instant' }); }, [pathname]);

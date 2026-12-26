@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import SelectMenu from './SelectMenu';
 import { GoldLines, Wave } from './PageHero';
@@ -12,39 +12,25 @@ const CITIES = ['Chennai', 'Bengaluru', 'Mumbai'];
 export default function Hero() {
   const nav = useNavigate(), { user } = useAuth(), [q, setQ] = useState(''), [city, setCity] = useState(''), [when, setWhen] = useState('');
   const create = !user ? '/register' : ['organizer', 'admin'].includes(user.role) ? '/dashboard/create' : '/contact';
-  const top = useRef(null);
-  useEffect(() => {          // smooth scroll effect: the headline drifts and fades as you scroll
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let raf = 0, now = 0;
-    const tick = () => {
-      const goal = Math.min(scrollY, innerHeight);
-      now += (goal - now) * 0.12; if (Math.abs(goal - now) < 0.5) now = goal;
-      if (top.current) { top.current.style.transform = `translate3d(0, ${now * 0.08}px, 0)`; top.current.style.opacity = Math.max(0, 1 - now / (innerHeight * 0.85)); }
-      raf = now === goal ? 0 : requestAnimationFrame(tick);
-    };
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(tick); };
-    onScroll(); addEventListener('scroll', onScroll, { passive: true });
-    return () => { removeEventListener('scroll', onScroll); cancelAnimationFrame(raf); };
-  }, []);
   const go = e => { e.preventDefault(); const p = new URLSearchParams(); if (q.trim()) p.set('q', q.trim()); if (city) p.set('city', city); if (when) p.set('when', when); nav(`/events${p.toString() ? '?' + p : ''}`); };
   return (
-    <section data-hero className="relative flex min-h-screen flex-col items-center justify-center bg-[#06080f] bg-cover bg-center px-5 pb-44 pt-36 text-center text-white"
+    <section className="relative flex min-h-screen flex-col items-center justify-center bg-[#06080f] bg-cover bg-center px-5 pb-44 pt-36 text-center text-white"
       style={{ backgroundImage: `radial-gradient(circle at 50% 22%, rgba(212,163,115,.34), transparent 55%), linear-gradient(rgba(6,8,15,.6), rgba(6,8,15,.9)), url(${bg})` }}>
       <GoldLines />
       <Wave className="fill-cream dark:fill-navy" />
-      <div ref={top} className="relative flex w-full flex-col items-center">
-      <p className="hero-in relative flex items-center justify-center gap-3 text-[10px] font-medium uppercase tracking-[.3em] text-gold sm:gap-6 sm:text-sm sm:tracking-[.45em] 2xl:text-base"><span className="h-px w-10 bg-gradient-to-r from-transparent to-gold sm:w-32" />Crafting Extraordinary Experiences<span className="h-px w-10 bg-gradient-to-l from-transparent to-gold sm:w-32" /></p>
-      <h1 style={{ animationDelay: '.12s' }} className="hero-in relative mt-8 text-[2.6rem] font-semibold leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl 2xl:text-[6.6rem]">Extraordinary Events.<br />
+      <div className="relative flex w-full flex-col items-center">
+      <p className="relative flex items-center justify-center gap-3 text-[10px] font-medium uppercase tracking-[.3em] text-gold sm:gap-6 sm:text-sm sm:tracking-[.45em] 2xl:text-base"><span className="h-px w-10 bg-gradient-to-r from-transparent to-gold sm:w-32" />Crafting Extraordinary Experiences<span className="h-px w-10 bg-gradient-to-l from-transparent to-gold sm:w-32" /></p>
+      <h1 className="relative mt-8 text-[2.6rem] font-semibold leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl 2xl:text-[6.6rem]">Extraordinary Events.<br />
         <span className="bg-gradient-to-r from-[#f6d6a4] via-[#dba96d] to-[#b9824a] bg-clip-text text-transparent">Unforgettable <em className="font-semibold italic">Moments.</em></span></h1>
-      <div style={{ animationDelay: '.24s' }} className="hero-in relative my-8 h-px w-[min(620px,80%)] bg-gradient-to-r from-transparent via-gold to-transparent">
+      <div className="relative my-8 h-px w-[min(620px,80%)] bg-gradient-to-r from-transparent via-gold to-transparent">
         <svg className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_0_10px_#E7BE86]" width="30" height="30" viewBox="0 0 24 24" fill="#F5D9AE"><path d="M12 1l2 8 8 3-8 3-2 8-2-8-8-3 8-3z" /></svg></div>
-      <p style={{ animationDelay: '.36s' }} className="hero-in relative max-w-3xl text-base leading-relaxed text-white/90 sm:text-xl 2xl:text-2xl">Discover exceptional events, reserve your tickets securely and enjoy seamless QR entry. From concerts and weddings to workshops and sports, plan every experience with confidence.</p>
-      <div style={{ animationDelay: '.48s' }} className="hero-in relative mt-10 flex flex-wrap justify-center gap-5">
+      <p className="relative max-w-3xl text-base leading-relaxed text-white/90 sm:text-xl 2xl:text-2xl">Discover exceptional events, reserve your tickets securely and enjoy seamless QR entry. From concerts and weddings to workshops and sports, plan every experience with confidence.</p>
+      <div className="relative mt-10 flex flex-wrap justify-center gap-5">
         <Link to="/events" className="inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-[#eebf8c] to-[#c9945a] px-10 py-[1.15rem] text-base font-bold text-ink shadow-[0_10px_34px_rgba(212,163,115,.4)] transition hover:-translate-y-0.5 hover:brightness-110 2xl:text-lg">Explore Events <Ic k="arrow" s={20} /></Link>
         <Link to={create} className="inline-flex items-center gap-3 rounded-full border border-gold/80 bg-ink/40 px-9 py-[1.15rem] text-base font-medium text-white backdrop-blur transition hover:-translate-y-0.5 hover:bg-gold/15 2xl:text-lg"><Ic k="plus" s={26} className="text-gold" />Create an Event</Link>
       </div>
       </div>
-      <form onSubmit={go} style={{ animationDelay: '.6s' }} className="hero-in relative z-20 mt-14 flex w-full max-w-5xl flex-col items-stretch gap-1 rounded-[1.7rem] border border-gold/45 bg-[#0a0e17]/75 p-2.5 shadow-[0_24px_70px_rgba(0,0,0,.55),0_0_50px_rgba(212,163,115,.14)] backdrop-blur-md md:grid md:grid-cols-2 lg:flex lg:flex-row lg:items-center 2xl:max-w-[1180px]">
+      <form onSubmit={go} className="relative z-20 mt-14 flex w-full max-w-5xl flex-col items-stretch gap-1 rounded-[1.7rem] border border-gold/45 bg-[#0a0e17]/75 p-2.5 shadow-[0_24px_70px_rgba(0,0,0,.55),0_0_50px_rgba(212,163,115,.14)] backdrop-blur-md md:grid md:grid-cols-2 lg:flex lg:flex-row lg:items-center 2xl:max-w-[1180px]">
         <label className="flex min-w-0 flex-[1.4] items-center gap-3 px-4 md:col-span-2 md:px-6"><span className="text-white"><Ic k="search" s={26} /></span>
           <input value={q} onChange={e => setQ(e.target.value)} placeholder="Search events..." aria-label="Search events" className="w-full bg-transparent py-5 text-base text-white outline-none placeholder:text-white/70 2xl:text-lg" /></label>
         <span className="hidden h-10 w-px bg-gold/60 lg:block" />
