@@ -1,3 +1,4 @@
+import { CardSkeletons, RowSkeletons } from '../components/Skeleton';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import api from '../api';
@@ -97,9 +98,9 @@ const Envelope = () => (
   </svg>
 );
 export default function Home() {
-  const [events, setEvents] = useState([]);
+  const [events, setEvents] = useState([]), [loading, setLoading] = useState(true);
   const [mail, setMail] = useState(''), [nl, setNl] = useState({ busy: false, msg: '', err: false });
-  useEffect(() => { api.get('/events').then(r => setEvents(r.data.filter(e => e.status !== 'cancelled'))); }, []);
+  useEffect(() => { api.get('/events').then(r => setEvents(r.data.filter(e => e.status !== 'cancelled'))).finally(() => setLoading(false)); }, []);
   const now = Date.now(), upcomingAll = events.filter(e => +startAt(e) > now).sort((a, b) => startAt(a) - startAt(b));
   const shown = upcomingAll.length ? upcomingAll : [...events].sort((a, b) => startAt(b) - startAt(a));   // nothing upcoming: show recent events
   const count = k => events.filter(e => e.category === k).length;
@@ -130,11 +131,11 @@ export default function Home() {
         </section>
         <section className="grid gap-8 lg:grid-cols-[300px_1fr] lg:items-center">
           <div><Label icon="bolt">Trending</Label><h2 className={`mt-3 ${H2}`} style={SERIF}>Trending Events</h2><p className={`mt-3 ${SUB}`}>Don't miss out on what's popular right now!</p><span className="my-6 block h-px w-16 bg-bronze/60 dark:bg-gold/60" /><Pill to="/events">View All</Pill></div>
-          <div className="grid gap-5 md:grid-cols-3">{events.slice(0, 3).map(e => <TrendCard key={e._id} e={e} />)}</div>
+          {loading ? <CardSkeletons className="grid gap-5 md:grid-cols-3" /> : <div className="grid gap-5 md:grid-cols-3">{events.slice(0, 3).map(e => <TrendCard key={e._id} e={e} />)}</div>}
         </section>
         <section className="grid gap-8 lg:grid-cols-[300px_1fr] lg:items-center">
           <div><Label icon="spark">Upcoming Events</Label><h2 className={`mt-3 ${H2}`} style={SERIF}>Mark Your Calendar</h2><p className={`mt-3 ${SUB}`}>Stay updated with upcoming events in your city.</p><div className="mt-6"><Pill to="/calendar" outline>View Calendar</Pill></div></div>
-          <div className="space-y-4">{shown.slice(0, 3).map(e => <CalRow key={e._id} e={e} />)}{!shown.length && <p className="rounded-2xl border border-black/10 p-6 text-slate-600 dark:border-white/15 dark:text-white/70">No upcoming events right now — check back soon.</p>}</div>
+          <div className="space-y-4">{loading && <RowSkeletons />}{shown.slice(0, 3).map(e => <CalRow key={e._id} e={e} />)}{!loading && !shown.length && <p className="rounded-2xl border border-black/10 p-6 text-slate-600 dark:border-white/15 dark:text-white/70">No upcoming events right now — check back soon.</p>}</div>
         </section>
       </div>
     </div>
@@ -144,8 +145,9 @@ export default function Home() {
         <div className="flex flex-wrap items-end justify-between gap-4"><div><p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[.2em] text-bronze dark:text-gold"><span className="h-px w-8 bg-bronze/60 dark:bg-gold/60" />Don't miss out<span className="h-px w-20 bg-bronze/40 dark:bg-gold/40" /></p>
           <h2 className="mt-3 text-4xl font-semibold text-navy dark:text-white md:text-5xl" style={SERIF}>{upcomingAll.length || !shown.length ? 'Upcoming Events' : 'Recent Events'}</h2><p className={`mt-2 ${SUB}`}>Discover amazing events happening near you.</p></div>
           <Link to="/events" className="inline-flex items-center gap-2 rounded-full border border-navy/70 px-6 py-3 text-sm font-semibold text-navy transition hover:bg-navy hover:text-white dark:border-white/60 dark:text-white dark:hover:border-gold dark:hover:text-gold dark:hover:bg-transparent">View All Events <Ico k="arrow" s={15} /></Link></div>
+        {loading && <CardSkeletons className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3" />}
         <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">{shown.slice(0, 3).map(e => <UpCard key={e._id} e={e} />)}</div>
-        {!shown.length && <p className={SUB}>No upcoming events right now — check back soon.</p>}
+        {!loading && !shown.length && <p className={SUB}>No upcoming events right now — check back soon.</p>}
       </section>
       {/* ===== Why choose ===== */}
       <section className="relative pt-24">

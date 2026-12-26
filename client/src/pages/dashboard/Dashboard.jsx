@@ -1,3 +1,4 @@
+import { PageSkeleton } from '../../components/Skeleton';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import DashboardLayout from '../../components/DashboardLayout';
@@ -25,7 +26,7 @@ const VIEWS = {
 export default function Dashboard() {
   const { section = '' } = useParams(), { user } = useAuth();
   if (!localStorage.getItem('ely_token')) return <Navigate to="/login" />;
-  if (!user) return <p className="py-40 text-center">Loading your dashboard…</p>;
+  if (!user) return <PageSkeleton />;
   const role = user.role === 'admin' ? 'admin' : user.role === 'organizer' ? 'organizer' : 'user', view = VIEWS[role][section];
   if (!view && ['create', 'events', 'revenue', 'attendees', 'reports'].includes(section)) return (
     <DashboardLayout role={role} section={section}>

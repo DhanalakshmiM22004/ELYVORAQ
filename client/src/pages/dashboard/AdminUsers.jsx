@@ -1,3 +1,4 @@
+import { RowSkeletons } from '../../components/Skeleton';
 import { useEffect, useState } from 'react';
 import api from '../../api';
 import { useAuth } from '../../context/AuthContext';
@@ -18,6 +19,6 @@ export default function AdminUsers({ organizersOnly = false }) {
     <PageTitle title={organizersOnly ? 'Organizers' : 'Users'} sub={organizersOnly ? 'People who publish events on ELYVORAQ.' : 'Everyone registered on the platform. Change a role from the dropdown.'} />
     {msg && <p className={`mb-5 rounded-2xl p-4 text-sm font-medium ${msg.ok ? 'bg-gold/15' : 'bg-red-500/15 text-red-500'}`}>{msg.text}</p>}
     <input className="inp mb-5 max-w-md" placeholder="Search by name or email…" value={q} onChange={e => setQ(e.target.value)} />
-    {users === null ? <p className="text-slate-500">Loading…</p> : <DataTable cols={cols} rows={rows} empty="No users found." />}
+    {users === null ? <RowSkeletons /> : <DataTable cols={cols} rows={rows} empty="No users found." />}
   </>);
 }

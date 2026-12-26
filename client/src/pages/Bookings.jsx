@@ -1,3 +1,4 @@
+import { RowSkeletons } from '../components/Skeleton';
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import api from '../api';
@@ -28,7 +29,7 @@ export default function Bookings() {
         {msg && <p role="status" className="mb-4 rounded-2xl bg-gold/20 p-4 text-sm">{msg}</p>}
         <div className="flex flex-wrap gap-2">{['All', 'Upcoming', 'Past', 'Cancelled'].map(t => (
           <button key={t} onClick={() => setTab(t)} aria-pressed={tab === t} className={`rounded-full border px-5 py-2 text-sm font-semibold ${tab === t ? 'border-gold bg-gold text-ink' : 'border-gold/40'}`}>{t} ({all.filter(b => t === 'All' || groupOf(b) === t).length})</button>))}</div>
-        {!list ? <p className="py-20 text-center">Loading…</p> : !shown.length && <div className={`${CARD} mt-6 p-10 text-center`}><p className="font-semibold">{all.length ? `No ${tab.toLowerCase()} bookings` : 'No bookings yet'}</p><Link to="/events" className="btn mt-5">Explore events</Link></div>}
+        {!list ? <RowSkeletons className="mt-6" /> : !shown.length && <div className={`${CARD} mt-6 p-10 text-center`}><p className="font-semibold">{all.length ? `No ${tab.toLowerCase()} bookings` : 'No bookings yet'}</p><Link to="/events" className="btn mt-5">Explore events</Link></div>}
         <div className="mt-6 grid grid-cols-1 items-start gap-6 xl:grid-cols-2">{shown.map(b => { const off = b.status === 'cancelled'; return (
           <article key={b._id} className={`${CARD} min-w-0 p-3 sm:p-4`}>
             <div className="overflow-hidden rounded-xl ring-1 ring-gold/30"><Ticket b={b} e={b.event} /></div>

@@ -1,3 +1,4 @@
+import { PageSkeleton } from '../components/Skeleton';
 import PageHero from '../components/PageHero';
 import { BANNERS } from '../bannerImages';
 import { Link, Navigate } from 'react-router-dom';
@@ -5,7 +6,7 @@ import { useAuth } from '../context/AuthContext';
 export default function Profile() {
   const { user } = useAuth();
   if (!localStorage.getItem('ely_token')) return <Navigate to="/login" />;
-  if (!user) return <p className="py-32 text-center">Loading…</p>;
+  if (!user) return <PageSkeleton />;
   const avatar = user.avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(user.name)}&background=D4A373&color=080D16&bold=true&size=200`;
   return (
     <div className="bg-cream dark:bg-navy">

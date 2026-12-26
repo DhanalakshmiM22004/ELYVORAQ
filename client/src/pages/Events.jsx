@@ -1,3 +1,4 @@
+import { CardSkeletons } from '../components/Skeleton';
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { BANNERS } from '../bannerImages';
@@ -77,7 +78,7 @@ export default function Events() {
           <div>
             <div className="mb-6 flex flex-wrap gap-2">{TABS.map(([k, l]) => <button key={k} onClick={() => setF({ ...f, tab: k })} className={`rounded-full px-5 py-2 text-sm font-semibold transition ${f.tab === k ? 'bg-navy text-white dark:bg-gold dark:text-ink' : 'border border-black/10 bg-white/60 hover:border-gold dark:border-white/15 dark:bg-white/5'}`}>{l}</button>)}</div>
             <p className="mb-4 text-sm text-slate-500 dark:text-white/60">{loading ? 'Searching…' : `${events.length} event${events.length === 1 ? '' : 's'} found`}</p>
-            <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">{slice.map(e => <EventCard key={e._id} e={e} />)}</div>
+            {loading ? <CardSkeletons n={6} className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3" /> : <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">{slice.map(e => <EventCard key={e._id} e={e} />)}</div>}
             {!loading && !events.length && <div className="rounded-2xl border bg-white p-10 text-center shadow-soft border-gold/25 dark:border-gold/35 dark:bg-[#17223a]"><p className="font-semibold">No events match these filters</p><button onClick={clear} className="btn mt-4">Clear all filters</button></div>}
             {pages > 1 && <nav className="mt-10 flex items-center justify-center gap-2" aria-label="Pagination">
               <button disabled={page === 1} onClick={() => setPage(page - 1)} aria-label="Previous page" className={`${pb(false)} disabled:opacity-40`}>←</button>

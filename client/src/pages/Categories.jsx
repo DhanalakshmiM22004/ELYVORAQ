@@ -1,3 +1,4 @@
+import { CardSkeletons } from '../components/Skeleton';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BANNERS } from '../bannerImages';
@@ -25,6 +26,7 @@ export default function Categories() {
     <PageHero eyebrow="Explore" title="Popular" accent="Categories" text="Find events that match your interests." images={BANNERS.categories} />
     <section className="bg-cream pb-20 pt-8 dark:bg-navy">
       <div className="mx-auto max-w-[1320px] px-6">
+        {!cats.length && <CardSkeletons n={8} className="grid grid-cols-2 gap-5 md:grid-cols-3 xl:grid-cols-4" />}
         <div className="grid grid-cols-2 gap-5 md:grid-cols-3 xl:grid-cols-4">{list.map(c => { const n = events.filter(e => e.category === c.name).length; return (
           <Link key={c._id} to={`/events?category=${c.name}`} className="group flex flex-col items-center rounded-2xl border bg-white px-4 py-9 border-gold/25 dark:border-gold/35 dark:bg-[#17223a] text-center shadow-soft transition duration-300 hover:-translate-y-1.5 hover:border-gold/60 ">
             <span className="flex h-[72px] w-[72px] items-center justify-center rounded-full bg-gradient-to-br from-[#f6dcb4] to-[#d4a373] text-[#3b2a14] shadow-[inset_0_2px_6px_rgba(255,255,255,.5),0_8px_20px_rgba(212,163,115,.35)] transition group-hover:scale-110"><CatIcon name={c.name} size={32} /></span>

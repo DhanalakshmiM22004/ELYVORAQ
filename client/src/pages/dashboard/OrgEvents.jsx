@@ -1,3 +1,4 @@
+import { RowSkeletons } from '../../components/Skeleton';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../../api';
@@ -15,7 +16,7 @@ export default function OrgEvents() {
   return (<>
     <PageTitle title={admin ? 'All Events' : 'My Events'} sub="Send live updates, track sales and cancel if needed." right={<div className="flex gap-3"><Link to="/dashboard/create" className="btn !py-2.5">Create Event</Link><Link to="/scan" className="inline-flex items-center rounded-full border border-gold px-5 py-2.5 text-sm font-semibold text-bronze dark:text-gold">Scan Tickets</Link></div>} />
     {msg && <p className={`mb-5 rounded-2xl p-4 text-sm font-medium ${msg.ok ? 'bg-gold/15' : 'bg-red-500/15 text-red-500'}`}>{msg.text}</p>}
-    {list === null && <p className="text-slate-500">Loading…</p>}
+    {list === null && <RowSkeletons />}
     {list && !list.length && <div className="rounded-2xl bg-white p-10 text-center shadow-soft dark:bg-[#111a2c]"><p className="font-semibold">No events yet</p><Link to="/dashboard/create" className="btn mt-4">Create your first event</Link></div>}
     <div className="space-y-5">{(list || []).map(ev => (
       <div key={ev._id} className="rounded-2xl border border-black/5 bg-white p-5 shadow-soft dark:border-white/10 dark:bg-[#111a2c] md:p-6">

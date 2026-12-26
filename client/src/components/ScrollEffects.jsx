@@ -1,34 +1,25 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import './scroll.css';
-// Elements that fade/slide in as they scroll into view (works on every page, including content that loads later)
-const SEL = 'main h1, main h1 + p, main h1 + div, main h2, main .label, main .grid > *, main .card, main article, main aside, main form, main table, main img.rounded-3xl, main section[class*="rounded"], main .rounded-3xl > img, main .wx > *, main .space-y-3 > *, main .space-y-4 > *, main .space-y-5 > *, main .space-y-8 > *, footer .grid > *';
+// Blocks that fade and slide in as they scroll into view, on every page (including content that loads later)
+const SEL = 'main h1, main h2, main h3, main p, main form, main table, main article, main aside, main .card, main .grid > *, main .space-y-3 > *, main .space-y-4 > *, main .space-y-5 > *, main .space-y-8 > *, main section > div > div:not(.grid):not([class*="space-y"]), footer .grid > *';
+const SKIP = '.fixed, header, [data-hero], [data-skeleton], [data-rv]';   // data-rv: the parent already animates
 export default function ScrollEffects() {
   const { pathname, hash } = useLocation(), [p, setP] = useState(0), [top, setTop] = useState(false);
-  useEffect(() => { if (!hash) window.scrollTo(0, 0); }, [pathname]);
+  useEffect(() => { if (!hash) window.scrollTo({ top: 0, behavior: 'instant' }); }, [pathname]);
   useEffect(() => {
-    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0, rootMargin: '0px 0px -6% 0px' });
+    if (!('IntersectionObserver' in window) || !Element.prototype.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // Web Animations do not clash with the hover transitions on cards and buttons
+    const io = new IntersectionObserver(es => es.filter(e => e.isIntersecting).forEach((e, i) => {
+      const el = e.target; io.unobserve(el); el.dataset.rv = 'done';
+      el.animate([{ opacity: 0, translate: '0 36px' }, { opacity: 1, translate: '0 0' }], { duration: 800, delay: Math.min(i, 6) * 90, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'backwards' });
+    }), { rootMargin: '0px 0px -8% 0px' });
     const scan = () => document.querySelectorAll(SEL).forEach(el => {
-      if (el.dataset.rv || el.closest('.fixed, header, [data-hero]')) return;
-      el.dataset.rv = 1; el.dataset.fx = el.matches('aside') ? 'right' : el.matches('img, section') ? 'zoom' : el.matches('h1, h2, .label') ? 'fade' : 'up'; const i = el.parentElement ? [...el.parentElement.children].indexOf(el) : 0;
-      el.style.setProperty('--d', Math.min(i, 6) * 90 + 'ms'); el.classList.add('reveal'); io.observe(el);
+      if (el.closest(SKIP) || el.querySelector('[data-rv], [data-skeleton]')) return;
+      el.dataset.rv = 'wait'; io.observe(el);
     });
     scan(); const mo = new MutationObserver(scan); mo.observe(document.getElementById('root'), { childList: true, subtree: true });
-    return () => { io.disconnect(); mo.disconnect(); };
-  }, []);
-  useEffect(() => {
-    let timer, width = innerWidth;
-    const onResize = () => {
-      if (innerWidth === width) return;            // phone address bar showing/hiding only changes the height
-      width = innerWidth;
-      const root = document.documentElement;
-      root.classList.add('resizing');
-      document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
-      clearTimeout(timer); timer = setTimeout(() => root.classList.remove('resizing'), 250);
-    };
-    addEventListener('resize', onResize);
-    return () => { clearTimeout(timer); removeEventListener('resize', onResize); };
+    return () => { io.disconnect(); mo.disconnect(); document.querySelectorAll('[data-rv]').forEach(el => delete el.dataset.rv); };
   }, []);
   useEffect(() => {
     const f = () => { const h = document.documentElement; setP(h.scrollTop / ((h.scrollHeight - h.clientHeight) || 1)); setTop(h.scrollTop > 600); };

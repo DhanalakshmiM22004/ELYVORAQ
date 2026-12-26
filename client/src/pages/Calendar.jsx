@@ -1,3 +1,4 @@
+import { RowSkeletons } from '../components/Skeleton';
 import PageHero from '../components/PageHero';
 import { BANNERS } from '../bannerImages';
 import { useEffect, useState } from 'react';
@@ -39,7 +40,7 @@ export default function Calendar({ embedded = false }) {
         </div>
         <div className="rounded-2xl border border-gold/25 bg-white shadow-[0_6px_22px_rgba(120,80,40,.10)] dark:border-gold/35 dark:bg-[#17223a] dark:shadow-none p-6 md:p-8">
           <div className="flex items-center justify-between gap-3"><h2 className="text-lg font-bold">{title}</h2>{picked.length > 0 && <button onClick={() => setSel('')} className="text-xs font-semibold text-bronze dark:text-gold">Show all upcoming</button>}</div>
-          {list === null && <p className="mt-6 text-sm text-slate-500">Loading…</p>}
+          {list === null && <RowSkeletons className="mt-6" />}
           <div className="mt-5 space-y-5">{shown.map(b => (
             <div key={b._id} className="border-b border-black/5 pb-5 last:border-0 last:pb-0 dark:border-white/10">
               <div className="flex items-center gap-4"><img src={b.event.image} alt={b.event.title} className="h-16 w-16 shrink-0 rounded-xl object-cover" /><div className="min-w-0"><Link to={`/events/${b.event._id}`} className="block truncate font-bold hover:text-bronze dark:hover:text-gold">{b.event.title}</Link>

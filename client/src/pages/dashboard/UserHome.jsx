@@ -1,3 +1,4 @@
+import { RowSkeletons } from '../../components/Skeleton';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../../api';
@@ -15,7 +16,7 @@ export default function UserHome() {
       <Stat icon="ticket" value={upcoming.length} label="Upcoming Events" to="/dashboard/calendar" /><Stat icon="cal" value={(bk || []).length} label="Total Bookings" to="/dashboard/bookings" />
       <Stat icon="heart" value={user.saved?.length || 0} label="Saved Events" to="/dashboard/saved" /><Stat icon="bell" value={unread} label="Notifications" to="/dashboard/notifications" /></div>
     <Panel title="Upcoming Events" className="mt-8" right={<Link to="/dashboard/bookings" className="text-sm font-semibold text-bronze dark:text-gold">View All →</Link>}>
-      {bk === null && <p className="text-sm text-slate-500">Loading…</p>}
+      {bk === null && <RowSkeletons />}
       <div className="divide-y divide-black/5 dark:divide-white/10">{upcoming.slice(0, 4).map(b => (
         <div key={b._id} className="flex items-center gap-4 py-4 first:pt-0 last:pb-0"><img src={b.event.image} alt={b.event.title} className="h-14 w-20 shrink-0 rounded-xl object-cover" />
           <div className="min-w-0 flex-1"><b className="block truncate">{b.event.title}</b><span className="text-sm text-slate-600 dark:text-white/65">{when(b.event)}</span></div>

@@ -1,3 +1,4 @@
+import { PageSkeleton } from '../components/Skeleton';
 import MapEmbed from '../components/MapEmbed';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
@@ -38,7 +39,7 @@ export default function EventDetails() {
     return () => { live = false; };
   }, [qty, id]);
   if (missing) return <NotFound offset={false} message="The event you are looking for doesn't exist." />;
-  if (!e) return <p className="py-40 text-center">Loading…</p>;
+  if (!e) return <PageSkeleton />;
   const free = !e.price, types = free ? [['General', 'Free Entry', 'Reserve your place']] : TYPES, unit = k => Math.round(e.price * MULT[k]);
   const items = types.map(([k]) => ({ ticketType: k, quantity: qty[k] })).filter(i => i.quantity > 0), subtotal = items.reduce((n, i) => n + unit(i.ticketType) * i.quantity, 0);
   const cancelled = e.status === 'cancelled', saved = user?.saved?.includes(e._id), inr = n => '₹' + n.toLocaleString('en-IN');

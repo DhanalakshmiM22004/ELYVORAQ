@@ -1,3 +1,4 @@
+import { RowSkeletons } from '../components/Skeleton';
 import PageHero from '../components/PageHero';
 import { BANNERS } from '../bannerImages';
 import { useEffect, useState } from 'react';
@@ -8,8 +9,8 @@ import NotifIcon, { BellIcon } from '../components/NotifIcon';
 const GROUPS = { All: null, Unread: 'unread', Bookings: ['booking', 'ticket', 'cancellation', 'checkin'], Payments: ['payment_success', 'payment_failed', 'refund'], Reminders: ['reminder', 'upcoming'], Updates: ['event_update', 'announcement', 'weather', 'registration'] };
 const day = d => { const x = new Date(d), t = new Date(); t.setHours(0, 0, 0, 0); const diff = Math.floor((t - new Date(x).setHours(0, 0, 0, 0)) / 864e5); return diff <= 0 ? 'Today' : diff === 1 ? 'Yesterday' : 'Earlier'; };
 export default function Notifications() {
-  const nav = useNavigate(), [d, setD] = useState({ items: [], unread: 0 }), [tab, setTab] = useState('All');
-  const load = () => api.get('/notifications').then(r => setD(r.data)).catch(() => {});
+  const nav = useNavigate(), [d, setD] = useState({ items: [], unread: 0 }), [tab, setTab] = useState('All'), [loading, setLoading] = useState(true);
+  const load = () => api.get('/notifications').then(r => setD(r.data)).catch(() => {}).finally(() => setLoading(false));
   useEffect(() => { load(); }, []);
   const open = async n => { if (!n.read) { await api.post(`/notifications/${n._id}/read`).catch(() => {}); load(); } if (n.link) nav(n.link); };
   const readAll = async () => { await api.post('/notifications/read-all'); load(); };
@@ -31,7 +32,8 @@ export default function Notifications() {
               {n.link && <span className="mt-2 inline-block text-xs font-semibold text-bronze transition group-hover:translate-x-1 dark:text-gold">View details →</span>}</div>
             {!n.read && <span className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-gold" />}
           </div>))}</div></div>)}
-      {!items.length && <div className="mt-16 text-center"><span className="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-gold/10 text-gold ring-1 ring-gold/30"><BellIcon size={32} /></span><p className="font-semibold">Nothing here</p><p className="text-sm text-slate-500 dark:text-mute">New booking, payment and event updates will appear here.</p><Link to="/events" className="btn mt-6">Explore events</Link></div>}
+      {loading && <RowSkeletons className="mt-8" />}
+      {!loading && !items.length && <div className="mt-16 text-center"><span className="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-gold/10 text-gold ring-1 ring-gold/30"><BellIcon size={32} /></span><p className="font-semibold">Nothing here</p><p className="text-sm text-slate-500 dark:text-mute">New booking, payment and event updates will appear here.</p><Link to="/events" className="btn mt-6">Explore events</Link></div>}
       </div>
     </div>
   );

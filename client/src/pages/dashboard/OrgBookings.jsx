@@ -1,3 +1,4 @@
+import { RowSkeletons } from '../../components/Skeleton';
 import { useEffect, useMemo, useState } from 'react';
 import api from '../../api';
 import SelectMenu from '../../components/SelectMenu';
@@ -19,7 +20,7 @@ export default function OrgBookings({ mode = 'bookings' }) {
     <PageTitle title={att ? 'Attendees' : 'Bookings'} sub={att ? 'Everyone coming to your events.' : 'All bookings for your events.'} right={<button onClick={csv} disabled={!rows?.length} className="btn !py-2.5 disabled:opacity-50">Download CSV</button>} />
     <div className="mb-5 grid gap-3 sm:grid-cols-[1fr_260px]"><input className="inp" placeholder="Search name, email, booking ID…" value={q} onChange={e => setQ(e.target.value)} />
       <SelectMenu variant="light" label="Event" value={ev} onChange={setEv} options={[{ value: '', label: 'All events' }, ...titles.map(t => ({ value: t, label: t }))]} /></div>
-    {rows === null ? <p className="text-slate-500">Loading…</p> : att
+    {rows === null ? <RowSkeletons /> : att
       ? <DataTable cols={[{ h: 'Name', r: p => <b>{p.name}</b> }, { h: 'Contact', r: p => <span className="text-xs">{p.email}<br />{p.phone}</span> }, { h: 'Event', r: p => p.event }, { h: 'Ticket', r: p => p.ticket }, { h: 'Check-in', r: p => p.checkedIn ? <Badge tone="green">checked in</Badge> : <Badge tone="gray">not yet</Badge> }]} rows={people} empty="No attendees yet." />
       : <DataTable cols={[{ h: 'Booking', r: b => <b className="text-bronze dark:text-gold">{b.bookingId}</b> }, { h: 'Event', r: b => b.event?.title }, { h: 'Attendee', r: b => <span>{b.attendee}<br /><span className="text-xs text-slate-500 dark:text-white/55">{b.email}</span></span> }, { h: 'Tickets', r: b => itemsText(b) }, { h: 'Amount', r: b => inr(b.total) }, { h: 'Status', r: status }, { h: 'Booked', r: b => day(b.createdAt) }]} rows={list} empty="No bookings yet." />}
   </>);

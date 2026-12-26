@@ -1,3 +1,4 @@
+import { RowSkeletons } from '../../components/Skeleton';
 import { useEffect, useState } from 'react';
 import api from '../../api';
 import DataTable from '../../components/DataTable';
@@ -18,6 +19,6 @@ export default function Reports({ role }) {
       <button className={btn} disabled={busy === 'bookings-report.csv'} onClick={() => get('bookings-report.csv', '/dashboard/bookings', rows => [['Booking ID', 'Event', 'Attendee', 'Email', 'Tickets', 'Amount', 'Status'], ...rows.map(b => [b.bookingId, b.event?.title, b.attendee, b.email, itemsText(b), b.total, b.status])])}>Bookings report (CSV)</button>
       {role === 'admin' && <button className={btn} disabled={busy === 'users-report.csv'} onClick={() => get('users-report.csv', '/dashboard/admin/users', rows => [['Name', 'Email', 'Role', 'Joined'], ...rows.map(u => [u.name, u.email, u.role, fmt(u.createdAt)])])}>Users report (CSV)</button>}</div></Panel>
     <h2 className="mb-4 text-lg font-bold">Event performance</h2>
-    {d === null ? <p className="text-slate-500">Loading…</p> : <DataTable cols={[{ h: 'Event', r: e => <b>{e.title}</b> }, { h: 'Date', r: e => fmt(e.date) }, { h: 'Tickets sold', r: e => e.tickets }, { h: 'Revenue', r: e => inr(e.revenue) }, { h: 'Check-in rate', r: pct }]} rows={per} empty="No events yet." />}
+    {d === null ? <RowSkeletons /> : <DataTable cols={[{ h: 'Event', r: e => <b>{e.title}</b> }, { h: 'Date', r: e => fmt(e.date) }, { h: 'Tickets sold', r: e => e.tickets }, { h: 'Revenue', r: e => inr(e.revenue) }, { h: 'Check-in rate', r: pct }]} rows={per} empty="No events yet." />}
   </>);
 }
