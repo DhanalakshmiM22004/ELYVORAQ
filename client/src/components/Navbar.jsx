@@ -41,12 +41,12 @@ export default function Navbar() {
   const avatar = user && (user.avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(user.name)}&background=D4A373&color=080D16&bold=true&size=96`);
   const staff = user && ['organizer', 'admin'].includes(user.role);
   const mi = 'block px-5 py-2.5 text-sm text-white transition hover:bg-white/10 hover:text-goldh';
-  const icon = 'relative flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-full text-white transition hover:text-gold';
+  const icon = 'relative flex h-8 w-8 min-[390px]:h-9 min-[390px]:w-9 sm:h-11 sm:w-11 items-center justify-center rounded-full text-white transition hover:text-gold';
   return (
     <header className="sticky top-0 z-50 h-0">{/* zero-height so the hero can sit underneath the floating bar */}
       <div className="mx-auto w-[calc(100%-1.5rem)] max-w-[1600px] pt-3 sm:w-[calc(100%-3rem)]">
-        <div className="relative flex h-[78px] items-center justify-between gap-2 rounded-[30px] border border-white/15 bg-[#080c14]/75 px-3 shadow-[0_12px_40px_rgba(0,0,0,.45)] backdrop-blur-xl sm:px-6 xl:gap-5 xl:px-9">
-          <Link to="/" className="shrink-0 max-[359px]:[&>span>span]:hidden max-sm:[&>span]:gap-2 max-sm:[&_svg]:h-9 max-sm:[&_svg]:w-9 max-sm:[&>span>span>span:first-child]:text-[15px]"><Logo size={50} /></Link>
+        <div className="relative flex h-[78px] items-center justify-between gap-1.5 rounded-[30px] border border-white/15 bg-[#080c14]/75 px-2.5 min-[390px]:px-3 shadow-[0_12px_40px_rgba(0,0,0,.45)] backdrop-blur-xl sm:px-6 xl:gap-5 xl:px-9">
+          <Link to="/" className="shrink-0 max-sm:[&>span]:gap-1.5 max-sm:[&_svg]:h-8 max-sm:[&_svg]:w-8 max-sm:[&>span>span>span:first-child]:text-[15px] max-[389px]:[&_svg]:h-7 max-[389px]:[&_svg]:w-7 max-[389px]:[&>span>span>span:first-child]:text-[12.5px] max-[389px]:[&>span>span>span:first-child]:tracking-[.06em]"><Logo size={50} /></Link>
           <nav className="hidden items-center gap-5 lg:flex xl:gap-7 2xl:gap-9">
             <NL to="/" end>Home</NL><NL to="/events">Events</NL><NL to="/categories">Categories</NL>
             <div className="relative" onMouseEnter={() => setSvc(true)} onMouseLeave={() => setSvc(false)} onClick={e => e.stopPropagation()}>
@@ -80,7 +80,7 @@ export default function Navbar() {
               </div>
               <div className="relative" onClick={e => e.stopPropagation()}>
                 <button onClick={() => { setMenu(!menu); setBell(false); }} aria-label="Account menu" className="flex items-center gap-1 rounded-full py-1 pl-1 text-white transition hover:text-gold">
-                  <img src={avatar} alt={user.name} className="h-9 w-9 rounded-full object-cover ring-2 ring-white/25 sm:h-11 sm:w-11" /><span className={`hidden sm:block transition ${menu ? 'rotate-180' : ''}`}><Ic d={D.chev} s={16} /></span></button>
+                  <img src={avatar} alt={user.name} className="h-9 w-9 rounded-full object-cover ring-2 ring-white/25 max-[389px]:h-8 max-[389px]:w-8 sm:h-11 sm:w-11" /><span className={`hidden sm:block transition ${menu ? 'rotate-180' : ''}`}><Ic d={D.chev} s={16} /></span></button>
                 {menu && <div className="absolute right-0 mt-4 thin-scroll max-h-[calc(100dvh-7.5rem)] w-60 overflow-y-auto rounded-2xl border border-gold/20 bg-ink py-2 shadow-soft" onClick={() => setMenu(false)}>
                   <div className="border-b border-white/10 px-5 pb-3 pt-2"><b className="block text-sm text-white">{user.name}</b><span className="text-xs text-mute">{user.email}</span></div>
                   <Link className={mi} to="/dashboard">Dashboard</Link><Link className={mi} to="/bookings">My Bookings</Link><Link className={mi} to="/saved">Saved Events</Link><Link className={mi} to="/calendar">My Calendar</Link><Link className={mi} to="/notifications">Notifications</Link>
@@ -88,9 +88,9 @@ export default function Navbar() {
                   {staff && <Link className={mi} to="/scan">Scan Tickets</Link>}{user.role === 'admin' && <Link className={mi} to="/dashboard/payments">Payments &amp; Refunds</Link>}
                   <Link className={mi} to="/profile">Profile</Link><button onClick={logout} className={`${mi} w-full border-t border-white/10 text-left text-red-400`}>Logout</button></div>}
               </div>
-            </>) : <Link to="/login" className="btn !px-5 !py-2.5 sm:!px-7 sm:!py-3">Login</Link>}
+            </>) : <Link to="/login" className="btn inline-flex h-8 items-center !px-3 !py-0 !text-xs min-[390px]:h-9 min-[390px]:!px-4 min-[390px]:!text-sm sm:h-11 sm:!px-7">Login</Link>}
             <button onClick={() => setDark(!dark)} aria-label="Toggle theme" className="ml-1 hidden h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-white/[.04] text-white transition hover:border-gold hover:text-gold sm:flex"><Ic d={dark ? D.sun : D.moon} s={19} /></button>
-            <button onClick={() => setOpen(!open)} aria-label="Menu" className="ml-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/25 text-xl text-white sm:h-11 sm:w-11 lg:hidden">{open ? '×' : '☰'}</button>
+            <button onClick={() => setOpen(!open)} aria-label="Menu" className="ml-0.5 flex h-8 w-8 min-[390px]:h-9 min-[390px]:w-9 shrink-0 items-center justify-center rounded-full border border-white/25 text-xl text-white sm:h-11 sm:w-11 lg:hidden">{open ? '×' : '☰'}</button>
           </div>
         </div>
         {open && <div data-mobile-menu className="thin-scroll mt-2 max-h-[calc(100dvh-7.5rem)] overflow-y-auto rounded-3xl border border-white/15 bg-[#080c14]/95 p-5 shadow-[0_20px_50px_rgba(0,0,0,.6)] backdrop-blur-xl lg:hidden" onClick={e => e.target.closest('a') && setOpen(false)}>
