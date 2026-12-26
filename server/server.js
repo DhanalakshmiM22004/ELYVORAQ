@@ -3,6 +3,7 @@ import './asyncSafe.js';
 import express from 'express';
 import cors from 'cors';
 import mongoose from 'mongoose';
+import bcrypt from 'bcryptjs';
 import { execFile } from 'child_process';
 import { promisify } from 'util';
 import fs from 'fs';
@@ -103,6 +104,11 @@ catch (x) {
 console.log('MongoDB connected:', mask(dbUri));
 process.env.MONGO_URI = dbUri;                        // the seed script (auto-run below) uses the same address
 if (!(await Event.countDocuments()) || !(await User.countDocuments())) { console.log('Empty database - seeding...'); await promisify(execFile)(process.execPath, ['seed.js']).then(r => process.stdout.write(r.stdout)); }
+// SEED_PASSWORD also applies to the built-in accounts that are already in the database
+if (process.env.SEED_PASSWORD) {
+  const r = await User.updateMany({ email: { $in: ['admin@elyvora.com', 'organizer@elyvora.com', 'user@elyvora.com'] } }, { password: await bcrypt.hash(process.env.SEED_PASSWORD, 10) });
+  console.log(`SEED_PASSWORD applied to ${r.matchedCount} built-in account(s).`);
+}
 // the site was renamed: update names already stored in the database
 await Event.updateMany({ organizer: 'ELYVORA Events' }, { organizer: 'ELYVORAQ Events' });
 await User.updateMany({ name: 'ELYVORA Events' }, { name: 'ELYVORAQ Events' });
